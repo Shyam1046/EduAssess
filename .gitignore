@@ -1,0 +1,12 @@
+.metadata/
+node_modules/
+target/
+build/
+.gradle/
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+*.log
+.env

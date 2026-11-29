@@ -1,0 +1,15 @@
+# Example: run the frontend container next to the existing backend.
+# The Spring services (Eureka, gateway, auth, exam, submission, evaluation) and
+# PostgreSQL are started separately (see README "Backend startup").
+services:
+  frontend:
+    build: .
+    ports:
+      - "3000:80"
+    environment:
+      # Option A — browser calls the gateway directly (gateway CORS allows all origins):
+      API_BASE_URL: "http://localhost:8000"
+      # Option B — same-origin proxy (no CORS). Set API_BASE_URL to "" and:
+      # API_UPSTREAM: "http://host.docker.internal:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
