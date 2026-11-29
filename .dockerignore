@@ -1,0 +1,13 @@
+.git/
+.metadata/
+node_modules/
+Frontend/node_modules/
+Frontend/dist/
+**/target/
+**/.settings/
+**/.classpath
+**/.project
+**/.mvn/
+*.log
+.env
+Frontend/.env
